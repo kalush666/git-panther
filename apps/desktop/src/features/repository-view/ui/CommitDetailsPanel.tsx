@@ -1,6 +1,7 @@
 import * as ContextMenu from '@radix-ui/react-context-menu';
 
 import type { PersonDto } from '../../../shared/ipc';
+import { Skeleton } from '../../../shared/ui/Skeleton/Skeleton';
 import { useCommitDetails } from '../api/useGraph';
 import { formatCommitTimeLong } from '../model/formatTime';
 import styles from './CommitDetailsPanel.module.css';
@@ -44,7 +45,9 @@ export function CommitDetailsPanel({
   }
   if (!details.data) {
     return (
-      <aside data-panel="details" className={styles.panel} aria-label="Commit details" aria-busy />
+      <aside data-panel="details" className={styles.panel} aria-label="Commit details" aria-busy>
+        <Skeleton label="Loading the commit" rows={5} />
+      </aside>
     );
   }
 
@@ -111,7 +114,9 @@ function Fact({ label, value, mono = false }: { label: string; value: string; mo
   return (
     <>
       <dt className={styles.factLabel}>{label}</dt>
-      <dd className={mono ? styles.factMono : styles.factValue}>{value}</dd>
+      <dd className={mono ? styles.factMono : styles.factValue} title={mono ? value : undefined}>
+        {value}
+      </dd>
     </>
   );
 }
