@@ -102,6 +102,8 @@ export const scaleTokens = {
   'badge-height': '20px',
   'refs-col-width': '170px',
   'titlebar-height': '40px',
+  'header-height': '48px',
+  'head-dot': '7px',
   'statusbar-height': '24px',
 
   'radius-sm': '4px',

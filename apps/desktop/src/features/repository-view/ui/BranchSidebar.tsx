@@ -1,6 +1,5 @@
 import * as ContextMenu from '@radix-ui/react-context-menu';
 import {
-  Check,
   ChevronDown,
   ChevronRight,
   Cloud,
@@ -375,7 +374,9 @@ function BranchRow({
             }}
           >
             <span className={styles.headMark}>
-              {branch.isHead && <Check size={12} strokeWidth={2.5} aria-label="checked out" />}
+              {branch.isHead && (
+                <span className={styles.headDot} role="img" aria-label="checked out" />
+              )}
             </span>
             <span className={styles.name}>{label}</span>
             {isHidden && (

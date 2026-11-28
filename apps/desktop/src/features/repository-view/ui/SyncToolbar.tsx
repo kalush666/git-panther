@@ -103,6 +103,7 @@ export function SyncToolbar({
           size="sm"
           variant="ghost"
           disabled={busy}
+          busy={sync.running === 'fetch'}
           onClick={() => {
             sync.run({ action: 'fetch' });
           }}
@@ -115,6 +116,7 @@ export function SyncToolbar({
             size="sm"
             variant="ghost"
             disabled={busy}
+            busy={sync.running === 'pull'}
             title={`Pull (${PULL_STRATEGIES.find(({ id }) => id === strategy)?.label ?? ''})`}
             onClick={() => {
               sync.run({ action: 'pull', strategy });
@@ -124,7 +126,7 @@ export function SyncToolbar({
             Pull
             {head && head.behind > 0 ? (
               <span className={styles.count} aria-label={`${head.behind} to pull`}>
-                {head.behind}
+                ↓{head.behind}
               </span>
             ) : null}
           </Button>
@@ -163,8 +165,10 @@ export function SyncToolbar({
         <div className={styles.split}>
           <Button
             size="sm"
-            variant="ghost"
+            // The one emphasised toolbar action, and only when there is something to push.
+            variant={head && head.ahead > 0 ? 'primary' : 'ghost'}
             disabled={busy}
+            busy={sync.running === 'push'}
             onClick={() => {
               sync.run({ action: 'push' });
             }}
@@ -173,7 +177,7 @@ export function SyncToolbar({
             Push
             {head && head.ahead > 0 ? (
               <span className={styles.count} aria-label={`${head.ahead} to push`}>
-                {head.ahead}
+                ↑{head.ahead}
               </span>
             ) : null}
           </Button>

@@ -44,7 +44,7 @@
 }
 
 .section + .section {
-  margin-top: var(--gp-space-2);
+  margin-top: var(--gp-space-3);
 }
 
 .sectionHeader {
@@ -101,14 +101,21 @@
 }
 
 .row[data-head='true'] {
-  color: var(--gp-accent-text);
-  font-weight: var(--gp-weight-semibold);
+  font-weight: var(--gp-weight-medium);
 }
 
 .headMark {
   display: inline-flex;
   flex-shrink: 0;
+  align-items: center;
   width: var(--gp-space-3);
+}
+
+.headDot {
+  width: var(--gp-head-dot);
+  height: var(--gp-head-dot);
+  border-radius: 50%;
+  background: var(--gp-head);
 }
 
 .name {
@@ -121,10 +128,8 @@
 
 .badge {
   flex-shrink: 0;
-  padding: 0 var(--gp-space-1);
-  border-radius: var(--gp-radius-sm);
-  background: var(--gp-bg-raised);
-  color: var(--gp-text-secondary);
+  color: var(--gp-text-muted);
+  font-variant-numeric: tabular-nums;
   font-family: var(--gp-font-mono);
   font-size: var(--gp-text-xs);
 }

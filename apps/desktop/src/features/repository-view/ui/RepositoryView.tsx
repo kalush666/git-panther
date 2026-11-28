@@ -297,15 +297,14 @@ export function RepositoryView({ path, onClose, onOpenRepository }: RepositoryVi
     >
       <header className={styles.header}>
         <div className={styles.crumb}>
-          <span className={styles.crumbLabel}>Repository</span>
           <h1 id="repository-title" className={styles.title} title={repository.data.path}>
             {name}
           </h1>
         </div>
         <ChevronRight className={styles.crumbSeparator} size={16} aria-hidden />
         <div className={styles.crumb}>
-          <span className={styles.crumbLabel}>Branch</span>
           <p className={styles.head}>
+            <span className={styles.headDot} aria-hidden />
             <GitBranch size={14} strokeWidth={1.75} aria-hidden />
             {describeHead(head)}
           </p>

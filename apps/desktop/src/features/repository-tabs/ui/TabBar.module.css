@@ -42,7 +42,8 @@
 }
 
 .tab[data-active='true'] {
-  background: var(--gp-accent-subtle);
+  box-shadow: inset 0 0 0 1px var(--gp-border-strong);
+  background: var(--gp-bg-overlay);
   color: var(--gp-text-primary);
 }
 
