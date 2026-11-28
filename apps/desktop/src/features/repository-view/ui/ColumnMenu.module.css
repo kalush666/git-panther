@@ -18,7 +18,7 @@
 }
 
 .content {
-  z-index: 10;
+  z-index: var(--gp-z-menu);
   min-width: var(--gp-menu-min-width);
   padding: var(--gp-space-1);
   border-radius: var(--gp-radius-md);
@@ -45,7 +45,7 @@
 }
 
 .item[data-highlighted] {
-  background: var(--gp-accent-subtle);
+  background: var(--gp-bg-hover);
 }
 
 .item[data-disabled] {
@@ -56,7 +56,7 @@
 .check {
   display: inline-flex;
   width: var(--gp-space-4);
-  color: var(--gp-accent-text);
+  color: var(--gp-text-secondary);
 }
 
 .separator {

@@ -8,6 +8,8 @@ export type ButtonSize = 'sm' | 'md';
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /** Shows a spinner and blocks clicks while the action it started runs. */
+  busy?: boolean;
 }
 
 export function Button({
@@ -15,6 +17,9 @@ export function Button({
   size = 'md',
   type = 'button',
   className,
+  busy = false,
+  disabled,
+  children,
   ...rest
 }: ButtonProps) {
   return (
@@ -23,7 +28,12 @@ export function Button({
       className={className ? `${styles.button} ${className}` : styles.button}
       data-variant={variant}
       data-size={size}
+      disabled={disabled || busy}
+      aria-busy={busy || undefined}
       {...rest}
-    />
+    >
+      {busy && <span className={styles.spinner} aria-hidden />}
+      {children}
+    </button>
   );
 }

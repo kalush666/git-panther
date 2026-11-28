@@ -18,7 +18,6 @@
 .subject {
   margin: 0;
   font-size: var(--gp-text-lg);
-  font-weight: var(--gp-weight-semibold);
   overflow-wrap: anywhere;
 }
 
@@ -48,8 +47,11 @@
 }
 
 .factMono {
+  overflow: hidden;
   font-family: var(--gp-font-mono);
   font-size: var(--gp-text-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .email {

@@ -31,6 +31,8 @@ test.describe('compare', () => {
   });
 
   test('compares any two revisions from the command palette', async ({ page }) => {
+    // The command needs the current branch, which arrives with the branch list.
+    await expect(sidebar(page).getByRole('tree', { name: 'Local branches' })).toBeVisible();
     await page.keyboard.press('Control+K');
     await page.getByRole('combobox').fill('Compare branches');
     await page.keyboard.press('Enter');

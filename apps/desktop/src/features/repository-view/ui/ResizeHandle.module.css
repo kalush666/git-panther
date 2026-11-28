@@ -1,6 +1,6 @@
 .handle {
   position: relative;
-  z-index: 2;
+  z-index: var(--gp-z-raised);
   flex-shrink: 0;
   width: var(--gp-space-1);
   margin: 0 calc(var(--gp-space-1) / -2);

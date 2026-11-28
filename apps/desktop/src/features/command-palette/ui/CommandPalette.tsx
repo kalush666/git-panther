@@ -43,6 +43,12 @@ export function CommandPalette() {
     .sort((a, b) => b.score - a.score)
     .slice(0, MAX_RESULTS)
     .map(({ command }) => command);
+  // Browsing (no query) reads best grouped under headings; searching reads best by relevance.
+  const browsing = query.trim() === '';
+  if (browsing) {
+    const order = [...new Set(results.map((command) => command.group))];
+    results.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group));
+  }
   const current = Math.min(active, Math.max(results.length - 1, 0));
 
   const runAt = (index: number) => {
@@ -94,7 +100,17 @@ export function CommandPalette() {
             {results.length === 0 && <li className={styles.empty}>No matching command.</li>}
             {results.map((command, index) => {
               const shortcut = shortcutFor(command.id, overrides);
-              return (
+              const startsGroup = browsing && results[index - 1]?.group !== command.group;
+              return [
+                startsGroup && (
+                  <li
+                    key={`heading:${command.group}`}
+                    role="presentation"
+                    className={styles.heading}
+                  >
+                    {command.group}
+                  </li>
+                ),
                 <li
                   key={`${command.group}:${command.id}`}
                   id={`command-${String(index)}`}
@@ -108,11 +124,11 @@ export function CommandPalette() {
                     runAt(index);
                   }}
                 >
-                  <span className={styles.group}>{command.group}</span>
                   <span className={styles.title}>{command.title}</span>
+                  {!browsing && <span className={styles.group}>{command.group}</span>}
                   {shortcut && <kbd>{shortcut}</kbd>}
-                </li>
-              );
+                </li>,
+              ];
             })}
           </ul>
         </Dialog.Content>

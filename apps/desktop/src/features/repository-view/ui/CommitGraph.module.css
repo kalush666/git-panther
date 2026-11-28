@@ -58,7 +58,7 @@
 .lanes {
   position: absolute;
   top: 0;
-  z-index: 1;
+  z-index: var(--gp-z-raised);
   pointer-events: none;
 }
 
@@ -164,9 +164,19 @@
 
 .muted {
   overflow: hidden;
-  color: var(--gp-text-secondary);
+  color: var(--gp-text-muted);
+  font-size: var(--gp-text-sm);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.headDot {
+  flex-shrink: 0;
+  width: var(--gp-head-dot);
+  height: var(--gp-head-dot);
+  border-radius: 50%;
+  background: var(--gp-head);
 }
 
 .sha {

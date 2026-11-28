@@ -46,12 +46,9 @@
 }
 
 .count {
-  padding: 0 var(--gp-space-1);
-  border-radius: var(--gp-radius-sm);
-  background: var(--gp-accent-subtle);
-  color: var(--gp-accent-text);
   font-family: var(--gp-font-mono);
   font-size: var(--gp-text-xs);
+  font-variant-numeric: tabular-nums;
 }
 
 .check {

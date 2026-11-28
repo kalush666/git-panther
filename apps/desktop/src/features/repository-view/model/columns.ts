@@ -6,12 +6,12 @@ export type OptionalColumn = 'refs' | 'author' | 'date' | 'sha';
 
 export type ColumnVisibility = Record<OptionalColumn, boolean>;
 
-/** A lean default: labels, graph and message, like a focused history view. */
+/** Everything a reader scans a history for: labels, graph, message, who, when and which. */
 export const DEFAULT_COLUMNS: Readonly<ColumnVisibility> = {
   refs: true,
-  author: false,
-  date: false,
-  sha: false,
+  author: true,
+  date: true,
+  sha: true,
 };
 
 export const OPTIONAL_COLUMNS: ReadonlyArray<{ id: OptionalColumn; label: string }> = [
