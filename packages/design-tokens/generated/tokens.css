@@ -62,6 +62,7 @@
   --gp-bg-surface: #121317;
   --gp-bg-raised: #1A1C21;
   --gp-bg-overlay: #202228;
+  --gp-bg-hover: #26282E;
   --gp-border-subtle: #22252B;
   --gp-border-strong: #33363E;
   --gp-text-primary: #E8E9EC;
@@ -102,6 +103,7 @@
   --gp-bg-surface: #FFFFFF;
   --gp-bg-raised: #EEEFF1;
   --gp-bg-overlay: #FFFFFF;
+  --gp-bg-hover: #E8E9EC;
   --gp-border-subtle: #E3E4E8;
   --gp-border-strong: #C9CBD1;
   --gp-text-primary: #15161A;

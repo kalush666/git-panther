@@ -16,7 +16,13 @@ describe('laneToken', () => {
 
 const THEMES: ThemeName[] = ['dark', 'light'];
 const TEXT_TOKENS = ['text-primary', 'text-secondary', 'text-muted', 'accent-text'] as const;
-const BACKGROUND_TOKENS = ['bg-canvas', 'bg-surface', 'bg-raised', 'bg-overlay'] as const;
+const BACKGROUND_TOKENS = [
+  'bg-canvas',
+  'bg-surface',
+  'bg-raised',
+  'bg-overlay',
+  'bg-hover',
+] as const;
 const WCAG_AA_TEXT = 4.5;
 const WCAG_AA_NON_TEXT = 3;
 

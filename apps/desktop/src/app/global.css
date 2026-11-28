@@ -65,6 +65,14 @@ h2 {
   }
 }
 
+/* Dialogs and the palette fade in where they open; `translate` composes with their centring transform. */
+@keyframes gp-enter {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
 /* One switch for every animation and transition in the app. */
 @media (prefers-reduced-motion: reduce) {
   *,

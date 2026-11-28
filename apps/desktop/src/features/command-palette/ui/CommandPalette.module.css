@@ -20,6 +20,7 @@
   background: var(--gp-bg-overlay);
   box-shadow: var(--gp-shadow-overlay);
   transform: translateX(-50%);
+  animation: gp-enter var(--gp-duration-base) var(--gp-ease-out);
 }
 
 .srOnly {
@@ -51,6 +52,10 @@
   background: transparent;
   color: var(--gp-text-primary);
   font-size: var(--gp-text-lg);
+}
+
+/* The palette itself is the focused surface; a second ring inside it is noise. */
+.input:focus-visible {
   outline: none;
 }
 
@@ -72,12 +77,23 @@
 }
 
 .result[aria-selected='true'] {
-  background: var(--gp-accent-subtle);
+  background: var(--gp-bg-hover);
+  box-shadow: inset 2px 0 0 var(--gp-accent);
+}
+
+.heading {
+  padding: var(--gp-space-3) var(--gp-space-3) var(--gp-space-1);
+  color: var(--gp-text-muted);
+  font-size: var(--gp-text-xs);
+  font-weight: var(--gp-weight-medium);
+}
+
+.heading:first-child {
+  padding-top: var(--gp-space-1);
 }
 
 .group {
   flex-shrink: 0;
-  width: var(--gp-refs-col-width);
   color: var(--gp-text-muted);
   font-size: var(--gp-text-sm);
 }

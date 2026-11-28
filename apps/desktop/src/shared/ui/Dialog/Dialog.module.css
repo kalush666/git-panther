@@ -16,12 +16,14 @@
   background: var(--gp-bg-overlay);
   box-shadow: var(--gp-shadow-overlay);
   transform: translate(-50%, -50%);
+  animation: gp-enter var(--gp-duration-base) var(--gp-ease-out);
 }
 
 .title {
   margin: 0;
+  font-family: var(--gp-font-display);
   font-size: var(--gp-text-lg);
-  font-weight: var(--gp-weight-semibold);
+  font-weight: var(--gp-weight-medium);
 }
 
 .description {

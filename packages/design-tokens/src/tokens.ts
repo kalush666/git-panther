@@ -14,6 +14,8 @@ export const themedTokens = {
   'bg-surface': { dark: '#121317', light: '#FFFFFF' },
   'bg-raised': { dark: '#1A1C21', light: '#EEEFF1' },
   'bg-overlay': { dark: '#202228', light: '#FFFFFF' },
+  /** The highlighted item inside menus and the palette, a step above the overlay. */
+  'bg-hover': { dark: '#26282E', light: '#E8E9EC' },
   'border-subtle': { dark: '#22252B', light: '#E3E4E8' },
   'border-strong': { dark: '#33363E', light: '#C9CBD1' },
 
