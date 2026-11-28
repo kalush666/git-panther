@@ -18,21 +18,9 @@
 }
 
 .badge[data-state='running'] svg {
-  animation: spin 1.2s linear infinite;
+  animation: gp-spin 1.2s linear infinite;
 }
 
 .badge[data-state='pending'] {
   color: var(--gp-warning);
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .badge[data-state='running'] svg {
-    animation: none;
-  }
 }

@@ -182,7 +182,8 @@ export function RepositoryView({ path, onClose, onOpenRepository }: RepositoryVi
       id: 'repository.compare',
       title: 'Compare branches…',
       group: 'Repository',
-      enabled: true,
+      // Until the branches load the defaults below would be guesses, not the current branch.
+      enabled: headBranch !== undefined,
       run: () => {
         branchActions.openCompare(
           headBranch?.name === 'main' ? 'origin/main' : 'main',

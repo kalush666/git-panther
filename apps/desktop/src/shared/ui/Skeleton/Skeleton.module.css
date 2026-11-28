@@ -1,0 +1,25 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp-space-3);
+  padding: var(--gp-space-3);
+}
+
+.row {
+  height: var(--gp-space-3);
+  border-radius: var(--gp-radius-sm);
+  background: var(--gp-bg-raised);
+}
+
+/* Varied lengths so the placeholder reads as text, not as a grid of bars. */
+.row:nth-child(3n + 1) {
+  width: 72%;
+}
+
+.row:nth-child(3n + 2) {
+  width: 54%;
+}
+
+.row:nth-child(3n) {
+  width: 86%;
+}

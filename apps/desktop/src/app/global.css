@@ -1,5 +1,6 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/bricolage-grotesque';
 @import '@git-panther/design-tokens/tokens.css';
 
 *,
@@ -50,4 +51,27 @@ kbd {
 
 ::selection {
   background: var(--gp-accent-subtle);
+}
+
+h1,
+h2 {
+  font-family: var(--gp-font-display);
+  font-weight: var(--gp-weight-medium);
+}
+
+@keyframes gp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* One switch for every animation and transition in the app. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

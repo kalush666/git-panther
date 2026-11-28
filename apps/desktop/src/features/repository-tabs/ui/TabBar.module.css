@@ -98,7 +98,7 @@
 }
 
 .menu {
-  z-index: 50;
+  z-index: var(--gp-z-popover);
   min-width: var(--gp-menu-min-width);
   padding: var(--gp-space-1);
   border: 1px solid var(--gp-border-strong);

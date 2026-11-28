@@ -1,7 +1,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: var(--gp-z-dialog);
   background: var(--gp-scrim);
 }
 
@@ -9,7 +9,7 @@
   position: fixed;
   top: 50%;
   left: 50%;
-  z-index: 21;
+  z-index: calc(var(--gp-z-dialog) + 1);
   width: min(var(--gp-dialog-width), calc(100vw - var(--gp-space-6)));
   padding: var(--gp-space-5);
   border-radius: var(--gp-radius-lg);

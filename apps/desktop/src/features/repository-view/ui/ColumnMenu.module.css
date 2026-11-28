@@ -18,7 +18,7 @@
 }
 
 .content {
-  z-index: 10;
+  z-index: var(--gp-z-menu);
   min-width: var(--gp-menu-min-width);
   padding: var(--gp-space-1);
   border-radius: var(--gp-radius-md);

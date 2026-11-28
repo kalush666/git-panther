@@ -9,23 +9,26 @@ type Themed = Readonly<Record<ThemeName, string>>;
 
 /** Semantic colours and other theme-dependent values, emitted as `--gp-<name>`. */
 export const themedTokens = {
-  'bg-canvas': { dark: '#0B0A10', light: '#F7F6FB' },
-  'bg-surface': { dark: '#13111A', light: '#FFFFFF' },
-  'bg-raised': { dark: '#1B1825', light: '#F1EEF8' },
-  'bg-overlay': { dark: '#241F31', light: '#FFFFFF' },
-  'border-subtle': { dark: '#262131', light: '#E6E2EF' },
-  'border-strong': { dark: '#3A3349', light: '#CFC8DE' },
+  // Night Graph: graphite chrome stays quiet so the commit graph carries the colour.
+  'bg-canvas': { dark: '#0B0C0E', light: '#F6F6F7' },
+  'bg-surface': { dark: '#121317', light: '#FFFFFF' },
+  'bg-raised': { dark: '#1A1C21', light: '#EEEFF1' },
+  'bg-overlay': { dark: '#202228', light: '#FFFFFF' },
+  'border-subtle': { dark: '#22252B', light: '#E3E4E8' },
+  'border-strong': { dark: '#33363E', light: '#C9CBD1' },
 
-  'text-primary': { dark: '#EEEBF6', light: '#16131F' },
-  'text-secondary': { dark: '#A7A0BB', light: '#4C4560' },
-  'text-muted': { dark: '#938CA9', light: '#6A6380' },
+  'text-primary': { dark: '#E8E9EC', light: '#15161A' },
+  'text-secondary': { dark: '#A5A9B1', light: '#4A4D55' },
+  'text-muted': { dark: '#8D919A', light: '#5F626A' },
 
-  accent: { dark: '#7C4DEB', light: '#6D3FE0' },
-  'accent-hover': { dark: '#8456F2', light: '#5B2ED0' },
-  'accent-subtle': { dark: '#2A1F47', light: '#ECE4FF' },
-  'accent-text': { dark: '#B9A2FB', light: '#5B2ED0' },
+  accent: { dark: '#7350EE', light: '#5B36E0' },
+  'accent-hover': { dark: '#6943E6', light: '#4C29C8' },
+  'accent-subtle': { dark: '#1F1A36', light: '#ECE7FF' },
+  'accent-text': { dark: '#B4A2FF', light: '#4C29C8' },
   'on-accent': { dark: '#FFFFFF', light: '#FFFFFF' },
-  'focus-ring': { dark: '#A78BFA', light: '#6D3FE0' },
+  'focus-ring': { dark: '#9474FF', light: '#5B36E0' },
+  /** The panther's eye: marks HEAD, the commit you are on, and nothing else. */
+  head: { dark: '#E8B04B', light: '#A86F00' },
 
   success: { dark: '#3CC48A', light: '#1F8A5A' },
   danger: { dark: '#F2606F', light: '#C9303F' },
@@ -39,26 +42,29 @@ export const themedTokens = {
   'diff-removed-fg': { dark: '#FF9AA4', light: '#A3212F' },
   'diff-removed-word': { dark: '#F2606F4D', light: '#D23A4B40' },
 
-  'lane-0': { dark: '#A78BFA', light: '#6D3FE0' },
-  'lane-1': { dark: '#22D3EE', light: '#0E7490' },
-  'lane-2': { dark: '#F472B6', light: '#BE185D' },
-  'lane-3': { dark: '#FBBF24', light: '#A16207' },
-  'lane-4': { dark: '#34D399', light: '#047857' },
-  'lane-5': { dark: '#FB7185', light: '#BE123C' },
-  'lane-6': { dark: '#60A5FA', light: '#1D4ED8' },
-  'lane-7': { dark: '#E879F9', light: '#A21CAF' },
+  // Lane 0 is the main line in iris; the rest are tuned for 3:1 on the canvas in both themes.
+  'lane-0': { dark: '#9474FF', light: '#5B36E0' },
+  'lane-1': { dark: '#2FD0C0', light: '#0B7F75' },
+  'lane-2': { dark: '#FF7A9A', light: '#C4234F' },
+  'lane-3': { dark: '#7FC4FF', light: '#1D6FB8' },
+  'lane-4': { dark: '#9BD36A', light: '#3F7F14' },
+  'lane-5': { dark: '#FF9B5C', light: '#B4520F' },
+  'lane-6': { dark: '#5E9CFF', light: '#2A55C9' },
+  'lane-7': { dark: '#D88BFF', light: '#9A2FC4' },
 
-  scrim: { dark: 'rgb(0 0 0 / 0.6)', light: 'rgb(22 19 31 / 0.35)' },
+  scrim: { dark: 'rgb(0 0 0 / 0.6)', light: 'rgb(21 22 26 / 0.35)' },
 
   'shadow-overlay': {
-    dark: '0 12px 32px rgb(0 0 0 / 0.55), 0 0 0 1px #262131',
-    light: '0 12px 32px rgb(22 19 31 / 0.14), 0 0 0 1px #E6E2EF',
+    dark: '0 12px 32px rgb(0 0 0 / 0.55), 0 0 0 1px #22252B',
+    light: '0 12px 32px rgb(21 22 26 / 0.14), 0 0 0 1px #E3E4E8',
   },
 } as const satisfies Record<string, Themed>;
 
 /** Theme-independent tokens: typography, spacing, shape and motion. */
 export const scaleTokens = {
   'font-ui': "'Inter Variable', 'Segoe UI Variable', system-ui, sans-serif",
+  /** Headings and the product name only; the interface stays in the denser UI face. */
+  'font-display': "'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif",
   'font-mono': "'JetBrains Mono Variable', ui-monospace, Consolas, monospace",
   'text-xs': '11px',
   'text-sm': '12px',
@@ -80,7 +86,7 @@ export const scaleTokens = {
   'space-6': '32px',
   'space-7': '48px',
   'row-height': '28px',
-  'commit-row-height': '34px',
+  'commit-row-height': '28px',
   'control-height-sm': '26px',
   'control-height-md': '32px',
   'menu-min-width': '160px',
@@ -88,7 +94,7 @@ export const scaleTokens = {
   'tab-max-width': '200px',
   'dialog-width': '480px',
   'details-width': '340px',
-  'sidebar-width': '232px',
+  'sidebar-width': '248px',
   'col-author': '140px',
   'col-date': '150px',
   'col-sha': '64px',
@@ -102,9 +108,16 @@ export const scaleTokens = {
   'radius-md': '6px',
   'radius-lg': '10px',
 
-  'duration-fast': '120ms',
-  'duration-base': '200ms',
+  'duration-fast': '100ms',
+  'duration-base': '150ms',
   'ease-out': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+
+  // Stacking order, lowest first; a backdrop sits on its layer and the content one above it.
+  'z-raised': '2',
+  'z-menu': '10',
+  'z-dialog': '20',
+  'z-palette': '30',
+  'z-popover': '50',
 } as const satisfies Record<string, string>;
 
 export type ThemedTokenName = keyof typeof themedTokens;
