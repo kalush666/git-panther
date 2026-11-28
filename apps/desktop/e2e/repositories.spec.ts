@@ -9,7 +9,7 @@ const openStartAction = (page: Page, label: string) =>
 test.describe('repositories', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Welcome to Git Panther' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Open a repository' })).toBeVisible();
   });
 
   test('opens a repository in a tab and remembers it as recent', async ({ page }) => {
@@ -20,7 +20,7 @@ test.describe('repositories', () => {
     await expect(page.getByText('On branch main')).toBeVisible();
 
     await page.getByRole('button', { name: 'Close demo' }).click();
-    await expect(page.getByRole('heading', { name: 'Welcome to Git Panther' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Open a repository' })).toBeVisible();
 
     const recent = page.getByRole('region', { name: 'Recent' });
     await recent.getByRole('button', { name: /^demo/ }).click();
@@ -28,7 +28,7 @@ test.describe('repositories', () => {
   });
 
   test('initializes a new repository', async ({ page }) => {
-    await openStartAction(page, 'Init');
+    await openStartAction(page, 'New repository');
     await expect(page.getByText('On branch main, no commits yet')).toBeVisible();
   });
 

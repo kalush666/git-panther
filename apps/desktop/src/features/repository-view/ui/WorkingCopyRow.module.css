@@ -27,13 +27,12 @@
 }
 
 .label {
-  font-family: var(--gp-font-mono);
+  font-weight: var(--gp-weight-medium);
 }
 
 .count {
-  padding: 0 var(--gp-space-2);
-  border-radius: var(--gp-radius-sm);
-  background: var(--gp-bg-raised);
-  color: var(--gp-accent-text);
+  color: var(--gp-text-muted);
+  font-family: var(--gp-font-mono);
   font-size: var(--gp-text-sm);
+  font-variant-numeric: tabular-nums;
 }

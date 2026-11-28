@@ -91,8 +91,6 @@
   color: var(--gp-text-secondary);
   font-size: var(--gp-text-xs);
   font-weight: var(--gp-weight-semibold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .choices {

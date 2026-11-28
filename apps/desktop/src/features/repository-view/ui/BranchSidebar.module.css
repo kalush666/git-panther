@@ -58,10 +58,8 @@
   background: transparent;
   color: var(--gp-text-secondary);
   font: inherit;
-  font-size: var(--gp-text-xs);
-  font-weight: var(--gp-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--gp-text-sm);
+  font-weight: var(--gp-weight-medium);
   cursor: pointer;
 }
 
@@ -72,7 +70,6 @@
 
 .count {
   color: var(--gp-text-muted);
-  letter-spacing: 0;
 }
 
 .tree {
@@ -167,7 +164,15 @@
   background: transparent;
   color: var(--gp-text-secondary);
   font-size: var(--gp-text-sm);
+  text-align: left;
+  white-space: nowrap;
   cursor: pointer;
+}
+
+.ellipsis {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
 }
 
 .showAll:hover {

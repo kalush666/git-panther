@@ -19,7 +19,7 @@ export function WorkingCopyRow({ changeCount, isSelected, onSelect }: WorkingCop
       onClick={onSelect}
     >
       <PencilLine size={14} strokeWidth={1.75} aria-hidden />
-      <span className={styles.label}>// Working copy</span>
+      <span className={styles.label}>Working copy</span>
       <span className={styles.count}>
         {changeCount} {changeCount === 1 ? 'change' : 'changes'}
       </span>

@@ -129,12 +129,13 @@ export function ReviewLists({ path, actions }: { path: string; actions: HostingA
         <button
           type="button"
           className={styles.showAll}
+          title={`Connect ${status.data.server}`}
           onClick={() => {
             actions.openConnect(status.data?.server ?? '');
           }}
         >
           <Plug size={13} aria-hidden />
-          Connect {status.data.server}
+          <span className={styles.ellipsis}>Connect {status.data.server}</span>
         </button>
       </Section>
     );

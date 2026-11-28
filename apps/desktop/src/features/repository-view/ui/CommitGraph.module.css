@@ -21,8 +21,6 @@
   color: var(--gp-text-muted);
   font-size: var(--gp-text-xs);
   font-weight: var(--gp-weight-medium);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .headerCell {
@@ -115,10 +113,9 @@
   font-weight: var(--gp-weight-medium);
 }
 
+/* The checked-out branch: a tint of its lane, so the commit button stays the one solid accent. */
 .pill[data-head='true'] {
-  background: var(--gp-pill-lane);
-  color: var(--gp-bg-canvas);
-  font-weight: var(--gp-weight-semibold);
+  background: color-mix(in srgb, var(--gp-pill-lane) 22%, var(--gp-bg-surface));
 }
 
 .pill[data-kind='tag'] {

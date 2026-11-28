@@ -54,9 +54,11 @@ export function WelcomeScreen({ onOpened }: WelcomeScreenProps) {
   return (
     <section className={styles.screen} aria-labelledby="welcome-title">
       <h1 id="welcome-title" className={styles.title}>
-        Welcome to Git Panther
+        Open a repository
       </h1>
-      <p className={styles.subtitle}>Open a repository to get started.</p>
+      <p className={styles.subtitle}>
+        Pick a folder on disk, clone one from your server or start a new one
+      </p>
       <ul className={styles.actions}>
         <StartAction
           label="Open repository"
@@ -69,7 +71,7 @@ export function WelcomeScreen({ onOpened }: WelcomeScreenProps) {
         />
         <StartAction
           label="Clone"
-          description="Copy a remote repository"
+          description="Copy one from a remote URL"
           icon={Download}
           disabled={isBusy}
           onClick={() => {
@@ -77,8 +79,8 @@ export function WelcomeScreen({ onOpened }: WelcomeScreenProps) {
           }}
         />
         <StartAction
-          label="Init"
-          description="Start a new repository"
+          label="New repository"
+          description="Run git init in an empty folder"
           icon={FolderPlus}
           disabled={isBusy}
           onClick={() => {

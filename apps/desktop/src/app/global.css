@@ -32,6 +32,17 @@ pre {
   font-family: var(--gp-font-mono);
 }
 
+/* Keyboard shortcuts read as small keycaps wherever they appear. */
+kbd {
+  padding: 0 var(--gp-space-1);
+  border: 1px solid var(--gp-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--gp-radius-sm);
+  color: var(--gp-text-secondary);
+  font-size: var(--gp-text-xs);
+  white-space: nowrap;
+}
+
 :focus-visible {
   outline: 2px solid var(--gp-focus-ring);
   outline-offset: 2px;
