@@ -110,7 +110,7 @@ export function CommandPalette() {
                 >
                   <span className={styles.group}>{command.group}</span>
                   <span className={styles.title}>{command.title}</span>
-                  {shortcut && <kbd className={styles.shortcut}>{shortcut}</kbd>}
+                  {shortcut && <kbd>{shortcut}</kbd>}
                 </li>
               );
             })}

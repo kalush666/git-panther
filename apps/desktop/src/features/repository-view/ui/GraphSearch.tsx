@@ -68,7 +68,7 @@ export function GraphSearch({ path, onGoTo, onMatchesChange }: GraphSearchProps)
         ref={inputRef}
         className={styles.input}
         aria-label="Search commits"
-        placeholder="Search commits — message, author or SHA (Ctrl+F)"
+        placeholder="Search message, author or SHA"
         value={query}
         spellCheck={false}
         onChange={(event) => {
@@ -84,6 +84,7 @@ export function GraphSearch({ path, onGoTo, onMatchesChange }: GraphSearchProps)
           }
         }}
       />
+      {query === '' && <kbd aria-hidden>Ctrl F</kbd>}
       {status && (
         <span className={styles.status} role="status">
           {status}

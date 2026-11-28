@@ -94,6 +94,15 @@ function graphRow(index: number): GraphRowDto {
   };
 }
 
+/** Plausible commit bodies, so the demo history reads like a real project. */
+const BODIES = [
+  'Retry the fetch once when the server drops the connection.',
+  'Keep the sidebar width per repository instead of globally.',
+  'Show the upstream branch next to ahead and behind counts.',
+  'Stop the diff view from jumping when a hunk is staged.',
+  'Read the credential helper from the repository config first.',
+];
+
 function entry(index: number): GraphEntryDto {
   const isMerge = index % ROW_PATTERN.length === 0;
   const id = commitId(index);
@@ -101,7 +110,7 @@ function entry(index: number): GraphEntryDto {
     id,
     shortId: id.slice(0, 7),
     summary: isMerge ? `Merge topic ${index}` : `Change number ${MOCK_HISTORY_LENGTH - index}`,
-    bodyPreview: isMerge ? '' : 'Explains why the change was made.',
+    bodyPreview: isMerge ? '' : (BODIES[index % BODIES.length] ?? ''),
     author: {
       name: AUTHORS[index % AUTHORS.length] ?? 'Dev',
       email: 'dev@example.invalid',
@@ -144,7 +153,7 @@ export function mockCommitDetails(id: string): CommitDetailsDto | null {
   return {
     id,
     parents: index + 1 < MOCK_HISTORY_LENGTH ? [commitId(index + 1)] : [],
-    message: `${row.summary}\n\nExplains why the change was made.`,
+    message: row.bodyPreview ? `${row.summary}\n\n${row.bodyPreview}` : row.summary,
     author: row.author,
     committer: row.author,
     changes: [

@@ -1,17 +1,20 @@
 .screen {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--gp-space-3);
+  align-items: flex-start;
+  gap: var(--gp-space-2);
+  width: 100%;
+  max-width: var(--gp-content-max-width);
   height: 100%;
-  padding: var(--gp-space-6);
+  margin: 0 auto;
+  /* Sits a little above the optical middle, so there is no dead band above it. */
+  padding: 18vh var(--gp-space-6) var(--gp-space-6);
 }
 
 .title {
   margin: 0;
   font-size: var(--gp-text-display);
-  font-weight: var(--gp-weight-semibold);
+  font-weight: var(--gp-weight-medium);
 }
 
 .subtitle {
@@ -24,7 +27,6 @@
   grid-template-columns: repeat(3, 1fr);
   gap: var(--gp-space-3);
   width: 100%;
-  max-width: var(--gp-content-max-width);
   margin: var(--gp-space-5) 0 0;
   padding: 0;
   list-style: none;
@@ -45,15 +47,18 @@
   border: 1px solid var(--gp-border-subtle);
   border-radius: var(--gp-radius-lg);
   background: var(--gp-bg-surface);
-  color: var(--gp-accent-text);
+  color: var(--gp-text-secondary);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color var(--gp-duration-fast) var(--gp-ease-out);
+  transition:
+    border-color var(--gp-duration-fast) var(--gp-ease-out),
+    background-color var(--gp-duration-fast) var(--gp-ease-out);
 }
 
 .action:hover:not(:disabled) {
-  border-color: var(--gp-accent);
+  border-color: var(--gp-border-strong);
+  background: var(--gp-bg-raised);
 }
 
 .action:disabled {
@@ -76,6 +81,5 @@
   max-width: var(--gp-content-max-width);
   margin: var(--gp-space-2) 0 0;
   color: var(--gp-danger);
-  text-align: center;
   user-select: text;
 }

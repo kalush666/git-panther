@@ -62,8 +62,6 @@
   color: var(--gp-text-muted);
   font-size: var(--gp-text-xs);
   font-weight: var(--gp-weight-medium);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .changes {

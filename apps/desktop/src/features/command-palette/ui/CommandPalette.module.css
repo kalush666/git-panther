@@ -90,15 +90,6 @@
   text-overflow: ellipsis;
 }
 
-.shortcut {
-  padding: 0 var(--gp-space-1);
-  border: 1px solid var(--gp-border-strong);
-  border-radius: var(--gp-radius-sm);
-  color: var(--gp-text-secondary);
-  font-family: var(--gp-font-mono);
-  font-size: var(--gp-text-xs);
-}
-
 .empty {
   padding: var(--gp-space-3);
   color: var(--gp-text-muted);

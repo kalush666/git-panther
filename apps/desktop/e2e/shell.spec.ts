@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 test.describe('app shell', () => {
   test('shows the welcome screen and git version when git is supported', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Welcome to Git Panther' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Open a repository' })).toBeVisible();
     await expect(page.getByText('git 2.52.0')).toBeVisible();
   });
 
