@@ -93,6 +93,8 @@ export const scaleTokens = {
   'control-height-md': '32px',
   'menu-min-width': '160px',
   'content-max-width': '560px',
+  'settings-width': '760px',
+  'settings-label-width': '240px',
   'tab-max-width': '200px',
   'dialog-width': '480px',
   'details-width': '340px',

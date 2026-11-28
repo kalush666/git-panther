@@ -28,6 +28,8 @@
   --gp-control-height-md: 32px;
   --gp-menu-min-width: 160px;
   --gp-content-max-width: 560px;
+  --gp-settings-width: 760px;
+  --gp-settings-label-width: 240px;
   --gp-tab-max-width: 200px;
   --gp-dialog-width: 480px;
   --gp-details-width: 340px;

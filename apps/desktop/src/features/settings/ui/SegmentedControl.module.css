@@ -1,8 +1,8 @@
 .group {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: var(--gp-space-1);
-  padding: var(--gp-space-1);
+  gap: 2px;
+  padding: 2px;
   border: 1px solid var(--gp-border-subtle);
   border-radius: var(--gp-radius-md);
   background: var(--gp-bg-canvas);
@@ -30,16 +30,18 @@
   border-radius: var(--gp-radius-sm);
   color: var(--gp-text-secondary);
   font-size: var(--gp-text-sm);
-  transition: background var(--gp-duration-fast) var(--gp-ease-out);
+  transition: background-color var(--gp-duration-fast) var(--gp-ease-out);
 }
 
 .option:hover .text {
   color: var(--gp-text-primary);
 }
 
+/* A segmented choice reads as a raised key, not as an accent: the accent is for actions. */
 .input:checked + .text {
-  background: var(--gp-accent-subtle);
-  color: var(--gp-accent-text);
+  box-shadow: inset 0 0 0 1px var(--gp-border-strong);
+  background: var(--gp-bg-overlay);
+  color: var(--gp-text-primary);
   font-weight: var(--gp-weight-medium);
 }
 
