@@ -12,14 +12,15 @@ import {
 } from './graphGeometry';
 
 const LINE_WIDTH = 2.5;
-const RING_WIDTH = 2;
-const NODE_FILL_ALPHA = 0.22;
-const HEAD_HALO = 4;
+/** The main line (palette colour 0) is drawn heavier so it reads as the trunk. */
+const MAIN_LINE_WIDTH = 3;
+const RING_WIDTH = 2.5;
+const HEAD_DOT_RADIUS = 3.5;
 
 export interface GraphPalette {
   lanes: string[];
   background: string;
-  text: string;
+  head: string;
   font: string;
 }
 
@@ -30,7 +31,7 @@ export function readPalette(element: Element): GraphPalette {
   return {
     lanes: Array.from({ length: LANE_COLOR_COUNT }, (_, lane) => token(`lane-${lane}`)),
     background: token('bg-canvas'),
-    text: token('text-primary'),
+    head: token('head'),
     font: token('font-ui'),
   };
 }
@@ -58,9 +59,9 @@ export function drawGraph(
   const centreY = (index: number) => index * ROW_HEIGHT - scrollTop + ROW_HEIGHT / 2;
 
   context.lineCap = 'round';
-  context.lineWidth = LINE_WIDTH;
   for (const { index, row } of rows) {
     for (const line of rowLines(row, index * ROW_HEIGHT - scrollTop)) {
+      context.lineWidth = paletteIndex(line.color) === 0 ? MAIN_LINE_WIDTH : LINE_WIDTH;
       context.strokeStyle = color(line.color);
       context.beginPath();
       context.moveTo(line.x1, line.y1);
@@ -86,9 +87,12 @@ export function drawGraph(
     const y = centreY(visible.index);
     const laneColor = color(visible.row.color);
     if (isMergeRow(visible.row)) {
-      drawMergeDot(context, x, y, laneColor, palette);
+      drawMergeRing(context, x, y, laneColor, palette);
     } else {
       drawCommitNode(context, x, y, laneColor, visible, palette);
+    }
+    if (visible.isHead) {
+      drawHeadDot(context, x, y, isMergeRow(visible.row), palette);
     }
   }
 }
@@ -111,7 +115,8 @@ function drawConnector(
   context.restore();
 }
 
-function drawMergeDot(
+/** Merges are hollow rings: joins, not work, so they read differently from commits. */
+function drawMergeRing(
   context: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -119,48 +124,49 @@ function drawMergeDot(
   palette: GraphPalette,
 ): void {
   context.beginPath();
-  context.arc(x, y, MERGE_DOT_RADIUS + RING_WIDTH, 0, Math.PI * 2);
+  context.arc(x, y, MERGE_DOT_RADIUS, 0, Math.PI * 2);
+  context.fillStyle = palette.background;
+  context.fill();
+  context.lineWidth = RING_WIDTH;
+  context.strokeStyle = laneColor;
+  context.stroke();
+}
+
+/** The panther's eye: a small amber dot on the checked-out commit. */
+function drawHeadDot(
+  context: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  isMerge: boolean,
+  palette: GraphPalette,
+): void {
+  const offset = (isMerge ? MERGE_DOT_RADIUS : NODE_RADIUS) * Math.SQRT1_2;
+  context.beginPath();
+  context.arc(x + offset, y - offset, HEAD_DOT_RADIUS + 1.5, 0, Math.PI * 2);
   context.fillStyle = palette.background;
   context.fill();
   context.beginPath();
-  context.arc(x, y, MERGE_DOT_RADIUS, 0, Math.PI * 2);
-  context.fillStyle = laneColor;
+  context.arc(x + offset, y - offset, HEAD_DOT_RADIUS, 0, Math.PI * 2);
+  context.fillStyle = palette.head;
   context.fill();
 }
 
-/** A lane-colored ring around the author's initials; the checked-out commit gets a halo. */
+/** A solid lane-coloured disc with the author's initials cut out in the canvas colour. */
 function drawCommitNode(
   context: CanvasRenderingContext2D,
   x: number,
   y: number,
   laneColor: string,
-  { initials, isHead }: VisibleRow,
+  { initials }: VisibleRow,
   palette: GraphPalette,
 ): void {
-  if (isHead) {
-    context.save();
-    context.globalAlpha = 0.35;
-    context.beginPath();
-    context.arc(x, y, NODE_RADIUS + HEAD_HALO, 0, Math.PI * 2);
-    context.fillStyle = laneColor;
-    context.fill();
-    context.restore();
-  }
   context.beginPath();
   context.arc(x, y, NODE_RADIUS, 0, Math.PI * 2);
-  context.fillStyle = palette.background;
-  context.fill();
-  context.save();
-  context.globalAlpha = NODE_FILL_ALPHA;
   context.fillStyle = laneColor;
   context.fill();
-  context.restore();
-  context.lineWidth = RING_WIDTH;
-  context.strokeStyle = laneColor;
-  context.stroke();
 
-  context.fillStyle = palette.text;
-  context.font = `600 8.5px ${palette.font}`;
+  context.fillStyle = palette.background;
+  context.font = `600 9px ${palette.font}`;
   context.textAlign = 'center';
   context.textBaseline = 'middle';
   context.fillText(initials, x, y + 0.5);

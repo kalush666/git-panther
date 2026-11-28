@@ -7,8 +7,8 @@ export const ROW_HEIGHT = Number.parseInt(scaleTokens['commit-row-height'], 10);
 export const LANE_WIDTH = 22;
 /** Commit nodes are large enough to hold the author's initials. */
 export const NODE_RADIUS = 10;
-/** Merge commits are drawn as small dots so they read as joins, not work. */
-export const MERGE_DOT_RADIUS = 4;
+/** Merge commits are drawn as small hollow rings so they read as joins, not work. */
+export const MERGE_DOT_RADIUS = 5;
 const GRAPH_PADDING = 8;
 /** Wider graphs are clipped so the message column stays readable. */
 export const MAX_VISIBLE_LANES = 12;

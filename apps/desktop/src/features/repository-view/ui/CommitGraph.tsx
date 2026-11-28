@@ -1,6 +1,6 @@
 import * as ContextMenu from '@radix-ui/react-context-menu';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { Check, Cloud, Laptop, Tag } from 'lucide-react';
+import { Cloud, Laptop, Tag } from 'lucide-react';
 import {
   useCallback,
   useEffect,
@@ -487,7 +487,7 @@ function RefPillLabel({
         onCheckout(target);
       }}
     >
-      {pill.isHead && <Check size={12} strokeWidth={2.5} aria-label="checked out" />}
+      {pill.isHead && <span className={styles.headDot} role="img" aria-label="checked out" />}
       {pill.kind === 'tag' && <Tag size={12} strokeWidth={2} aria-hidden />}
       <span className={styles.pillName}>{pill.name}</span>
       {pill.isLocal && <Laptop size={12} strokeWidth={2} aria-label="local" />}

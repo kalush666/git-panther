@@ -21,14 +21,14 @@ describe('columns store', () => {
     useColumnsStore.getState().reset();
   });
 
-  it('starts with the lean default layout', () => {
+  it('starts with every column shown', () => {
     expect(useColumnsStore.getState().visible).toEqual(DEFAULT_COLUMNS);
   });
 
   it('toggles a column and resets to the default', () => {
     useColumnsStore.getState().toggle('author');
     useColumnsStore.getState().toggle('refs');
-    expect(useColumnsStore.getState().visible).toMatchObject({ author: true, refs: false });
+    expect(useColumnsStore.getState().visible).toMatchObject({ author: false, refs: false });
 
     useColumnsStore.getState().reset();
     expect(useColumnsStore.getState().visible).toEqual(DEFAULT_COLUMNS);
