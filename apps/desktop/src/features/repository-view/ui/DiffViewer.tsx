@@ -16,6 +16,7 @@ import { persist } from 'zustand/middleware';
 import type { DiffHunk, DiffLine, HunkAction } from '../../../shared/ipc';
 import { Button } from '../../../shared/ui/Button/Button';
 import { ConfirmButton } from '../../../shared/ui/ConfirmButton/ConfirmButton';
+import { Skeleton } from '../../../shared/ui/Skeleton/Skeleton';
 import { useApplyHunk, useFileDiff, type DiffSource } from '../api/useWorkingTree';
 import { pairChangedLines, splitRows, wordDiff, type WordSegment } from '../model/wordDiff';
 import styles from './DiffViewer.module.css';
@@ -189,25 +190,25 @@ export function DiffViewer({ path, source, onClose, onShowHistory, onShowBlame }
           size="sm"
           variant="ghost"
           aria-pressed={ignoreWhitespace}
-          title="Leave out changes in spacing alone"
+          aria-label="Ignore whitespace"
+          title="Ignore whitespace: leave out changes in spacing alone"
           onClick={() => {
             toggle('ignoreWhitespace');
           }}
         >
           <Space size={14} aria-hidden />
-          Ignore whitespace
         </Button>
         <Button
           size="sm"
           variant="ghost"
           aria-pressed={wrap}
+          aria-label="Wrap"
           title="Wrap long lines"
           onClick={() => {
             toggle('wrap');
           }}
         >
           <WrapText size={14} aria-hidden />
-          Wrap
         </Button>
         <div className={styles.layoutToggle} role="radiogroup" aria-label="Diff layout">
           <LayoutButton current={layout} value="unified" label="Unified" onSelect={setLayout}>
@@ -237,6 +238,7 @@ export function DiffViewer({ path, source, onClose, onShowHistory, onShowBlame }
             stage.
           </p>
         )}
+        {diff.isPending && <Skeleton label="Loading the diff" rows={8} />}
         {diff.isError && (
           <p className={styles.notice} role="alert">
             {diff.error.message}
@@ -257,9 +259,6 @@ export function DiffViewer({ path, source, onClose, onShowHistory, onShowBlame }
           !diff.data.isBinary &&
           !diff.data.isTruncated &&
           diff.data.hunks.length === 0 && <p className={styles.notice}>No changes in this file.</p>}
-        {canPickLines && diff.data && diff.data.hunks.length > 0 && (
-          <p className={styles.hint}>Click a + or − sign to pick single lines of a hunk.</p>
-        )}
         {diff.data?.hunks.map((hunk, index) => {
           const picked = selection[index]?.length ?? 0;
           const scope = picked > 0 ? lineCount(picked) : 'hunk';
@@ -418,6 +417,7 @@ function UnifiedHunk({ hunk, picked, onPick }: UnifiedHunkProps) {
                   type="button"
                   className={styles.pick}
                   aria-pressed={picked.includes(index)}
+                  title="Pick this line to stage or discard it on its own"
                   aria-label={`Pick line ${String(line.newNumber ?? line.oldNumber ?? '')}: ${line.content}`}
                   onClick={() => {
                     onPick(index);

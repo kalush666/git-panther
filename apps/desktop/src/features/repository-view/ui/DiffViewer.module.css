@@ -8,15 +8,18 @@
 .toolbar {
   display: flex;
   flex-shrink: 0;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--gp-space-1) var(--gp-space-3);
-  min-height: var(--gp-titlebar-height);
-  padding: var(--gp-space-1) var(--gp-space-3);
+  gap: var(--gp-space-2);
+  min-width: 0;
+  height: var(--gp-titlebar-height);
+  padding: 0 var(--gp-space-3);
   border-bottom: 1px solid var(--gp-border-subtle);
+  background: var(--gp-bg-surface);
 }
 
 .file {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   font-family: var(--gp-font-mono);
   font-size: var(--gp-text-sm);
@@ -35,8 +38,8 @@
 
 .layoutToggle {
   display: flex;
-  margin-left: auto;
-  padding: var(--gp-space-1);
+  flex-shrink: 0;
+  padding: 2px;
   border-radius: var(--gp-radius-md);
   background: var(--gp-bg-raised);
 }
@@ -94,7 +97,7 @@
 
 .hunkTitle {
   overflow: hidden;
-  color: var(--gp-accent-text);
+  color: var(--gp-text-secondary);
   font-family: var(--gp-font-mono);
   font-size: var(--gp-text-sm);
   white-space: nowrap;
@@ -214,6 +217,7 @@
 
 .changeNav {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--gp-space-1);
 }
