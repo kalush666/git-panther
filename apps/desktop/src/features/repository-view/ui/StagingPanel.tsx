@@ -444,36 +444,6 @@ function CommitBox({ path, stagedCount, unstaged, onCommitted }: CommitBoxProps)
         }
       }}
     >
-      <label className={styles.amend}>
-        <input
-          type="checkbox"
-          checked={amend}
-          onChange={(event) => {
-            void toggleAmend(event.target.checked);
-          }}
-        />
-        Amend previous commit
-      </label>
-      <label className={styles.amend} title="Commit without running the repository's git hooks">
-        <input
-          type="checkbox"
-          checked={skipHooks}
-          onChange={(event) => {
-            setSkipHooks(event.target.checked);
-          }}
-        />
-        Skip hooks
-      </label>
-      <label className={styles.amend}>
-        <input
-          type="checkbox"
-          checked={pushAfterCommit}
-          onChange={(event) => {
-            setPushAfterCommit(event.target.checked);
-          }}
-        />
-        Push after committing
-      </label>
       <div className={styles.summaryRow}>
         <input
           id="commit-summary"
@@ -514,12 +484,45 @@ function CommitBox({ path, stagedCount, unstaged, onCommitted }: CommitBoxProps)
           );
         }}
       />
+      {/* Options come after the message: write first, then decide how to commit it. */}
+      <div className={styles.options}>
+        <label className={styles.amend}>
+          <input
+            type="checkbox"
+            checked={amend}
+            onChange={(event) => {
+              void toggleAmend(event.target.checked);
+            }}
+          />
+          Amend previous commit
+        </label>
+        <label className={styles.amend} title="Commit without running the repository's git hooks">
+          <input
+            type="checkbox"
+            checked={skipHooks}
+            onChange={(event) => {
+              setSkipHooks(event.target.checked);
+            }}
+          />
+          Skip hooks
+        </label>
+        <label className={styles.amend}>
+          <input
+            type="checkbox"
+            checked={pushAfterCommit}
+            onChange={(event) => {
+              setPushAfterCommit(event.target.checked);
+            }}
+          />
+          Push after committing
+        </label>
+      </div>
       {commit.error && (
         <p className={styles.error} role="alert">
           {commit.error.message}
         </p>
       )}
-      <Button type="submit" variant="primary" disabled={!canCommit}>
+      <Button type="submit" variant="primary" disabled={!canCommit} busy={busy}>
         {amend
           ? 'Amend commit'
           : stagedCount > 0
